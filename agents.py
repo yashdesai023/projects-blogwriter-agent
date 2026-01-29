@@ -7,10 +7,15 @@ load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-llm = LLM(
-    model="gemini/gemini-2.0-flash",
-    temperature=0.7,
-)
+if GEMINI_API_KEY:
+    llm = LLM(
+        model="gemini/gemini-2.0-flash",
+        temperature=0.7,
+    )
+else:
+    print("Warning: GEMINI_API_KEY not set. LLM will not be initialized.")
+    llm = None
+
 # from langchain_google_genai import ChatGoogleGenerativeAI
 
 # llm= ChatGoogleGenerativeAI(
